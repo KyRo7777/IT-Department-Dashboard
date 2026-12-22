@@ -6,7 +6,7 @@
 
 ## Key results
 
-| | |
+| Question | Answer |
 |---|---|
 | **Actual spend** | **$858.4 M** against a plan of $811.0 M |
 | **Variance as reported** | **+$47.5 M (+5.9%)**, all of it in Infrastructure (+$81.1 M, +48%) |
@@ -19,16 +19,18 @@
 
 ## Dashboard
 
-| | |
+| **2 · Where the money goes**: cost groups, top countries, business areas and a decomposition tree | **CFO brief**: the one-page summary ([PDF](IT_Spend_CFO_Brief.pdf)) |
 |---|---|
-| **2 · Where the money goes** — cost groups, top countries, business areas and a decomposition tree | **3 · Accountability** — VP › department matrix with red/green formatting and Top 5 lists |
-| [![Where the money goes](images/2_where_the_money_goes.png)](images/2_where_the_money_goes.png) | [![Accountability](images/3_accountability.png)](images/3_accountability.png) |
-| **4 · Forecast accuracy** — Plan and LE1–LE3 against the actual | **5 · IT area detail** — drill-through page for one IT area |
-| [![Forecast accuracy](images/4_forecast_accuracy.png)](images/4_forecast_accuracy.png) | [![IT area detail](images/5_it_area_detail.png)](images/5_it_area_detail.png) |
-| **6 · Tests** — the guide's 48 check values against live measures | **CFO brief** — one page for the CFO |
-| [![Tests](images/6_tests.png)](images/6_tests.png) | [![CFO brief](images/cfo_brief.png)](IT_Spend_CFO_Brief.pdf) |
+| [![Where the money goes](images/2_where_the_money_goes.png)](images/2_where_the_money_goes.png) | [![CFO brief](images/cfo_brief.png)](IT_Spend_CFO_Brief.pdf) |
+| **3 · Accountability**: VP › department matrix with red/green formatting and Top 5 lists | **4 · Forecast accuracy**: Plan and LE1–LE3 against the actual |
+| [![Accountability](images/3_accountability.png)](images/3_accountability.png) | [![Forecast accuracy](images/4_forecast_accuracy.png)](images/4_forecast_accuracy.png) |
+| **5 · IT area detail**: drill-through page for one IT area | **6 · Tests**: the guide's 48 check values against live measures |
+| [![IT area detail](images/5_it_area_detail.png)](images/5_it_area_detail.png) | [![Tests](images/6_tests.png)](images/6_tests.png) |
 
-The pictures are exported from `IT_Spend_Dashboard.pbix` with Power BI Desktop's Export to PDF. The IT area detail picture shows all areas; drilled through from an IT area, it shows that area only.
+Click a picture to see it at full size. The pictures are exported from `IT_Spend_Dashboard.pbix` with Power BI Desktop's Export to PDF, so they show each page as it opens:
+
+- **IT area detail** shows all IT areas together. Drilled through from an IT area, it shows that area only (for Infrastructure: $249.9 M actual, $168.9 M plan, +$81.1 M).
+- **Tests** shows the first 15 of the 48 checks. The table scrolls in Power BI, and all 48 are in [`checks/results/guide_values.txt`](checks/results/guide_values.txt).
 
 ## Deliverables
 
@@ -46,13 +48,15 @@ The pictures are exported from `IT_Spend_Dashboard.pbix` with Power BI Desktop's
 ## How it works
 
 ```mermaid
-flowchart LR
-  A[8 CSV files<br/>166,216 fact rows] --> B[Power Query<br/>types, trims, renames]
-  B --> C[Star schema<br/>Fact + 7 dimensions]
-  C --> D[41 DAX measures<br/>Actual, Plan, LE1-3,<br/>variance, YTD, errors]
-  D --> E[5 report pages<br/>+ Tests page]
-  A --> F[pandas re-calculation] --> G[48 guide checks]
-  E --> G
+flowchart TB
+  A["8 CSV files · 166,216 fact rows"]
+  A --> B["Power Query: types, trims, renames"]
+  B --> C["Star schema: Fact + 7 dimensions"]
+  C --> D["41 DAX measures: Actual, Plan, LE1–LE3, variance, YTD, errors"]
+  D --> E["5 report pages + Tests page"]
+  A --> F["pandas re-calculation"]
+  E --> G["48 guide checks: Power BI and pandas agree on all 48"]
+  F --> G
 ```
 
 **Cleaning (Power Query).** Every ID column was exported as text such as `5.0`, so each is read as a number and then set to Whole Number before the relationships are built. Text columns are trimmed, `Cost element name` becomes `Cost Element`, and `ScenarioDescription` becomes `Scenario Description`. Negative values are kept: they are real credits and reversals.
@@ -64,13 +68,20 @@ flowchart LR
 **Report pages.**
 
 1. **Executive overview:** KPI cards (Actual, Plan, Variance, Variance %, and the variance without the unbooked credit), a monthly Actual vs Plan line and a waterfall of the variance by IT area.
-2. **Where the money goes:** a cost-group treemap, the top 5 countries, Actual vs Plan by business area, and a decomposition tree (Variance → IT area → sub area → cost element group → cost element). The guide asks for a map by country; map visuals are turned off in this Power BI Desktop's security settings, so a top-countries bar chart takes its place.
+2. **Where the money goes:** a cost-group treemap, the top 5 countries, Actual vs Plan by business area, and a decomposition tree (Variance → IT area → sub area → cost element group → cost element). The top-countries bar chart stands in for the map the guide asks for (see below).
 3. **Accountability:** a VP › department matrix with red/green conditional formatting, plus the top 5 VPs over and under plan (Top N filters).
 4. **Forecast accuracy:** Plan, LE1, LE2, LE3 and Actual by IT area, the error of each estimate, and a monthly comparison.
 5. **IT area detail:** a drill-through page (right-click an IT area on another page, then Drill through › IT area detail).
 6. **Tests:** the guide's check values against live measures.
 
 Pages 1 to 4 have slicers for sales region, IT area, business area and month, the charts have tooltips with the variance %, and every page carries the attribution line *"Data provided by obviEnce (www.obvience.com). obviEnce ©"*.
+
+**Differences from the guide's page plan.**
+
+| The guide asks for | This report | Why |
+|---|---|---|
+| A map of spend by country (page 2) | A bar chart of the top 5 countries, Actual against Plan | Map visuals are turned off in the security settings of the Power BI Desktop used to build the report. The bar chart also reads better here: the USA alone is 83% of actual spend, so a map would show one big bubble. |
+| An "Overspend story" bookmark | Not made | The same story is told on the pages themselves: the waterfall on page 1, then Variance → Infrastructure → Administrative in the decomposition tree on page 2. A bookmark can be added in Power BI Desktop under **View › Bookmarks**. |
 
 ## Checks against the guide
 
