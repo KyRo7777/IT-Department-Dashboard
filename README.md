@@ -15,7 +15,7 @@
 | **Best forecast** | LE2, within 0.1% of the actual (Plan −5.5%, LE1 −5.7%, LE3 +1.0%) |
 | **Accountability** | 33 of 58 VPs over plan; 9 VPs spent with no plan; one VP carries a −$125.1 M Shared Services credit |
 
-**The headline finding.** The plan counts on −$84.0 M of Administrative credits ($73.0 M of them in Infrastructure) that never appear in the actuals. That single cost element turns a 4.1% under-spend into a 5.9% overspend, so it has to be reconciled with finance before the variance is reported. The decomposition tree on page 2 shows it in two clicks: Variance → Infrastructure (+$81.1 M) → Administrative (+$73.0 M).
+**The headline finding.** The plan counts on −$84.0 M of Administrative credits ($73.0 M of them in Infrastructure) that never appear in the actuals. That single cost element turns a 4.1% under-spend into a 5.9% overspend, so it has to be reconciled with finance before the variance is reported. The decomposition tree on page 2 opens on that path: Variance → Infrastructure (+$81.1 M) → Administrative (+$73.0 M), of which $48.7 M sits in Core Infrastructure.
 
 ## Dashboard
 
@@ -29,8 +29,8 @@
 
 Click a picture to see it at full size. The pictures are exported from `IT_Spend_Dashboard.pbix` with Power BI Desktop's Export to PDF, so they show each page as it opens:
 
-- **IT area detail** shows all IT areas together. Drilled through from an IT area, it shows that area only (for Infrastructure: $249.9 M actual, $168.9 M plan, +$81.1 M).
-- **Tests** shows the first 15 of the 48 checks. The table scrolls in Power BI, and all 48 are in [`checks/results/guide_values.txt`](checks/results/guide_values.txt).
+- **IT area detail** is shown as it looks after a drill-through from Infrastructure: $249.9 M actual, $168.9 M plan, +$81.1 M.
+- **Tests** shows all 48 checks; the same results are in [`checks/results/guide_values.txt`](checks/results/guide_values.txt).
 
 ## Deliverables
 
@@ -68,10 +68,10 @@ flowchart TB
 **Report pages.**
 
 1. **Executive overview:** KPI cards (Actual, Plan, Variance, Variance %, and the variance without the unbooked credit), a monthly Actual vs Plan line and a waterfall of the variance by IT area.
-2. **Where the money goes:** a cost-group treemap, the top 5 countries, Actual vs Plan by business area, and a decomposition tree (Variance → IT area → sub area → cost element group → cost element). The top-countries bar chart stands in for the map the guide asks for (see below).
+2. **Where the money goes:** a cost-group treemap, the top 5 countries, Actual vs Plan by business area, and a decomposition tree (Variance → IT area → cost group → sub area → cost element), opened on Infrastructure → Administrative. The top-countries bar chart stands in for the map the guide asks for (see below).
 3. **Accountability:** a VP › department matrix with red/green conditional formatting, plus the top 5 VPs over and under plan (Top N filters).
 4. **Forecast accuracy:** Plan, LE1, LE2, LE3 and Actual by IT area, the error of each estimate, and a monthly comparison.
-5. **IT area detail:** a drill-through page (right-click an IT area on another page, then Drill through › IT area detail).
+5. **IT area detail:** a drill-through page (right-click an IT area on another page, then Drill through › IT area detail). It opens on Infrastructure, and a card at the top names the area shown.
 6. **Tests:** the guide's check values against live measures.
 
 Pages 1 to 4 have slicers for sales region, IT area, business area and month, the charts have tooltips with the variance %, and every page carries the attribution line *"Data provided by obviEnce (www.obvience.com). obviEnce ©"*.

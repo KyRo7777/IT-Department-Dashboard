@@ -5,7 +5,7 @@
     "x": 24,
     "y": 148,
     "z": 3,
-    "height": 532,
+    "height": 1372,
     "width": 1232,
     "tabOrder": 3
   },
@@ -419,6 +419,19 @@
               "expr": {
                 "Literal": {
                   "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "actionButtonSection": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

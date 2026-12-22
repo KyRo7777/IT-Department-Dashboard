@@ -46,7 +46,8 @@
               },
               "queryRef": "IT Area.IT Area",
               "nativeQueryRef": "IT Area",
-              "active": true
+              "active": true,
+              "displayName": "IT area"
             },
             {
               "field": {
@@ -61,7 +62,8 @@
               },
               "queryRef": "Cost Element.Cost Element Group",
               "nativeQueryRef": "Cost Element Group",
-              "active": true
+              "active": true,
+              "displayName": "Cost group"
             },
             {
               "field": {
@@ -76,7 +78,8 @@
               },
               "queryRef": "IT Area.IT Sub Area",
               "nativeQueryRef": "IT Sub Area",
-              "active": false
+              "active": true,
+              "displayName": "Sub area"
             },
             {
               "field": {
@@ -91,7 +94,8 @@
               },
               "queryRef": "Cost Element.Cost Element",
               "nativeQueryRef": "Cost Element",
-              "active": false
+              "active": false,
+              "displayName": "Cost element"
             }
           ]
         }
@@ -127,13 +131,26 @@
               "Cost Element.Cost Element Group"
             ],
             "isCollapsed": true,
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Cost Element"
+                    }
+                  },
+                  "Property": "Cost Element Group"
+                }
+              }
+            ],
             "isPinned": true
           },
           {
             "queryRefs": [
               "IT Area.IT Sub Area"
             ],
-            "isCollapsed": true
+            "isCollapsed": true,
+            "isPinned": true
           },
           {
             "queryRefs": [
@@ -152,7 +169,19 @@
                   }
                 }
               ],
-              "isToggled": true
+              "isToggled": true,
+              "children": [
+                {
+                  "identityValues": [
+                    {
+                      "Literal": {
+                        "Value": "'Administrative'"
+                      }
+                    }
+                  ],
+                  "isToggled": true
+                }
+              ]
             }
           ]
         }
@@ -232,7 +261,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Click + to break the variance down by IT area, sub area and cost element'"
+                  "Value": "'Infrastructure → Administrative: a plan credit with no actuals, $48.7 M of it in Core Infrastructure. Click + to break any node down further'"
                 }
               }
             },

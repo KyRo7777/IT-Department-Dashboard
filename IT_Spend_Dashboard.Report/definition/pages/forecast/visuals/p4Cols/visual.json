@@ -135,7 +135,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#9DC3E6'"
+                      "Value": "'#E8A33D'"
                     }
                   }
                 }
@@ -153,7 +153,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#5B9BD5'"
+                      "Value": "'#1A9E8F'"
                     }
                   }
                 }
@@ -171,7 +171,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#2F6FB0'"
+                      "Value": "'#8E5CC4'"
                     }
                   }
                 }
