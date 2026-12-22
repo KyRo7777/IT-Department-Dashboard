@@ -1,0 +1,15 @@
+excl admin: actual 858.419 plan 894.996 var -36.577 var% -4.087
+admin plan by scenario (M): {'LE1': -75.189, 'LE2': -4.756, 'LE3': -17.522, 'Plan': -84.045}
+Infrastructure excl admin: actual 249.938 plan 241.809 var 8.129 var% 3.36
+Functional excl admin: actual 265.741 plan 293.407 var -27.666 var% -9.43
+BU Support excl admin: actual 252.481 plan 260.463 var -7.982 var% -3.06
+Governance excl admin: actual 48.183 plan 51.778 var -3.595 var% -6.94
+Enablement excl admin: actual 42.075 plan 47.538 var -5.463 var% -11.49
+admin plan by IT area: {'BU Support': -1.47, 'Enablement': -4.67, 'Functional': -3.2, 'Governance': -1.75, 'Infrastructure': -72.95}
+admin plan by VP: {'Drew Judsen': -48.73, 'Mort Torres': -12.68, 'Nora Jones': -5.8, 'Sean Peters': -3.48, 'Lucinda Owens': -3.47, 'Raju Singh': -3.3}
+admin plan by sub group: {'Administrative': -84.04}
+admin plan by cost element: {'Administrative Other': -84.04}
+Jim Wheeler actual by cost group: {'CAPEX': -1.78, 'Depr & Amort': 22.38, 'Hardware & Software': 1.72, 'Labor': 12.35, 'Other': 4.54, 'Shared Services': -125.12}
+Jim Wheeler actual by IT area: {'BU Support': 4.71, 'Enablement': 4.06, 'Functional': 26.92, 'Infrastructure': -121.59}
+monthly excl admin var (M): {'01': -28.03, '02': -7.25, '03': -4.2, '04': -9.09, '05': 1.38, '06': -3.83, '07': -4.07, '08': -2.47, '09': -0.21, '10': -2.71, '11': 2.06, '12': 21.84}
+monthly admin plan (M): {'01': -6.02, '02': -6.02, '03': -6.02, '04': -6.87, '05': -6.87, '06': -7.46, '07': -7.46, '08': -7.46, '09': -7.46, '10': -7.46, '11': -7.46, '12': -7.46}

@@ -1,0 +1,49 @@
+T01 Totals        Actual ($M)                                                guide     858.4 pandas     858.4190 Match
+T02 Totals        Plan ($M)                                                  guide       811 pandas     810.9514 Match
+T03 Totals        Variance ($M)                                              guide      47.4 pandas      47.4676 Differs
+T04 Totals        Variance (% of plan)                                       guide       5.8 pandas       5.8533 Differs
+T05 Model         Sum of Value with every scenario mixed ($B)                guide       4.2 pandas       4.2037 Match
+T06 Model         Fact rows with no matching dimension row                   guide         0 pandas       0.0000 Match
+T07 Model         Actual YTD in December minus full-year Actual ($M)         guide         0 pandas       0.0000 Match
+T08 Model         Sum of Actual over IT areas minus the total ($M)           guide         0 pandas       0.0000 Match
+T09 IT Area       Infrastructure actual ($M)                                 guide     249.9 pandas     249.9385 Match
+T10 IT Area       Infrastructure plan ($M)                                   guide     168.9 pandas     168.8586 Match
+T11 IT Area       Infrastructure variance ($M)                               guide      81.1 pandas      81.0799 Match
+T12 IT Area       Infrastructure variance (%)                                guide        48 pandas      48.0164 Match
+T13 IT Area       Functional variance ($M)                                   guide     -24.5 pandas     -24.4653 Match
+T14 IT Area       Functional variance (%)                                    guide      -8.4 pandas      -8.4303 Match
+T15 IT Area       BU Support variance ($M)                                   guide      -6.5 pandas      -6.5070 Match
+T16 IT Area       Governance variance ($M)                                   guide      -1.8 pandas      -1.8498 Match
+T17 IT Area       Enablement variance ($M)                                   guide      -0.8 pandas      -0.7901 Match
+T18 Business Area Infrastructure variance ($M)                               guide      78.5 pandas      78.4556 Match
+T19 Business Area Infrastructure variance (%)                                guide        44 pandas      44.3720 Match
+T20 Business Area R&D variance (%)                                           guide      -8.5 pandas      -8.4809 Match
+T21 Business Area BU variance (%)                                            guide        -7 pandas      -6.9953 Match
+T22 Business Area Office & Administrative variance (%)                       guide      -4.9 pandas      -4.9308 Match
+T23 Month         January variance (%)                                       guide       -27 pandas     -27.2904 Match
+T24 Month         December variance ($M)                                     guide      29.3 pandas      29.3000 Match
+T25 Month         December variance (%)                                      guide        45 pandas      45.3504 Match
+T26 Month         May variance (%)                                           guide      12.7 pandas      12.7297 Match
+T27 Month         September variance (%)                                     guide      11.3 pandas      11.2802 Match
+T28 Month         November variance (%)                                      guide      15.1 pandas      15.0644 Match
+T29 Region        USA variance ($M)                                          guide        43 pandas      42.9792 Match
+T30 Region        USA variance (%)                                           guide       6.3 pandas       6.3068 Match
+T31 Region        Europe variance ($M)                                       guide       7.1 pandas       7.0992 Match
+T32 Region        Europe variance (%)                                        guide       6.8 pandas       6.7832 Match
+T33 Region        Latin America variance (%)                                 guide       -13 pandas     -13.0834 Match
+T34 Region        Canada variance (%)                                        guide       -13 pandas     -13.1454 Match
+T35 Region        Africa & Asia actual ($M)                                  guide       0.2 pandas       0.2024 Match
+T36 Region        Africa & Asia plan ($M)                                    guide         0 pandas       0.0000 Match
+T37 Forecast      Plan error against actual (%)                              guide      -5.5 pandas      -5.5297 Match
+T38 Forecast      LE1 error against actual (%)                               guide      -5.7 pandas      -5.7073 Match
+T39 Forecast      LE2 error against actual (%)                               guide         0 pandas      -0.0605 Match
+T40 Forecast      LE3 error against actual (%)                               guide         1 pandas       0.9971 Match
+T41 Forecast      LE3 absolute error is smaller than LE1 (1 = yes)           guide         1 pandas       1.0000 Match
+T42 VPs           VPs with spending lines                                    guide        58 pandas      58.0000 Match
+T43 VPs           VPs over plan (all VPs)                                    guide        25 pandas      33.0000 Differs
+T44 VPs           VPs over plan, counting only VPs with both an actual and a guide        25 pandas      25.0000 Match
+T45 VPs           Jim Wheeler actual ($M)                                    guide     -85.9 pandas     -85.8970 Match
+T46 VPs           Jim Wheeler plan ($M)                                      guide      36.7 pandas      36.7186 Match
+T47 Cost group    Administrative plan ($M)                                   guide       -84 pandas     -84.0450 Match
+T48 Cost group    Administrative actual ($M)                                 guide         0 pandas       0.0000 Match
+45 of 48 match

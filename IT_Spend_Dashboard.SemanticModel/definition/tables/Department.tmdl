@@ -1,0 +1,33 @@
+table Department
+	lineageTag: 1648e737-6727-fcf9-8539-2179186560d2
+
+	column VP
+		dataType: string
+		lineageTag: 363cb6ae-b9b7-c508-4045-cbdddf18949c
+		summarizeBy: none
+		sourceColumn: VP
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department
+		dataType: int64
+		formatString: 0
+		lineageTag: 347de832-5299-4911-c642-e6d3083e7dc2
+		summarizeBy: none
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Department = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "Department.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Numbers = Table.TransformColumnTypes(Headers, {{"Department", type number}}, "en-US"),
+				    Whole = Table.TransformColumnTypes(Numbers, {{"Department", Int64.Type}}),
+				    Text = Table.TransformColumns(Whole, {{"VP", Text.Trim, type text}})
+				in
+				    Text
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,53 @@
+table Date
+	lineageTag: 7a6360e4-5bca-011d-fe28-6b92564f52f3
+
+	column Date
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 0da58f38-3b14-461e-f496-d79954aa73e3
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: ab808065-13f5-5460-d3a6-ae03e6c52a88
+		summarizeBy: none
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Period
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fa42c652-07a5-b31e-c18d-ac5a0ecfe775
+		summarizeBy: none
+		sourceColumn: Period
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month
+		dataType: string
+		lineageTag: 36033955-2cdf-8af3-fa03-5d8d19ffecb6
+		summarizeBy: none
+		sourceColumn: Month
+		sortByColumn: Period
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Date = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "Date.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Numbers = Table.TransformColumnTypes(Headers, {{"Year", type number}, {"Period", type number}}, "en-US"),
+				    Whole = Table.TransformColumnTypes(Numbers, {{"Year", Int64.Type}, {"Period", Int64.Type}}),
+				    Dates = Table.TransformColumnTypes(Whole, {{"Date", type date}, {"Month", type text}}, "en-US")
+				in
+				    Dates
+
+	annotation PBI_ResultType = Table

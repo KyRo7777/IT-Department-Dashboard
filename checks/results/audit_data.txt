@@ -1,0 +1,205 @@
+file Business_Area.csv 141 6bee19c3f4affdeb
+file Cost_Element.csv 10265 cadba230f2ce4fd2
+file Country_Region.csv 1296 58017e71476f35da
+file Date.csv 1091 39927aaa43a07718
+file Department.csv 7337 469cc5b87c5f1520
+file Fact.csv 7583085 47937f785e6dd3c1
+file IT_Area.csv 1165 ef183f7c878568d7
+file IT_Spend_Analysis_Sample.xlsx 1408921 2adaf60667b42610
+file Scenario.csv 151 5fc1673629a20047
+dim Business_Area (7, 2) ['Business Area', 'Business Area ID']
+dim Cost_Element (253, 4) ['Cost element name', 'Cost Element Group', 'Cost Element Sub Group', 'Cost Element ID']
+dim Country_Region (52, 3) ['Sales Region', 'Country/Region', 'Country/Region ID']
+dim Date (48, 4) ['Date', 'Year', 'Period', 'Month']
+dim Department (471, 2) ['VP', 'Department']
+dim IT_Area (40, 3) ['IT Area', 'IT Sub Area', 'IT Sub Area ID']
+dim Scenario (5, 3) ['Scenario', 'Scenario ID', 'ScenarioDescription']
+fact (166216, 8) ['Date', 'Value', 'Department', 'Cost Element ID', 'Country/Region ID', 'Business Area ID', 'IT Sub Area ID', 'Scenario ID']
+         Date  Value  Department  Cost Element ID  Country/Region ID  Business Area ID  IT Sub Area ID  Scenario ID
+0  2014-01-01    0.0       277.0              155               50.0               6.0            22.0          5.0
+1  2014-10-01    0.0       277.0              155               50.0               6.0            22.0          5.0
+2  2014-11-01    0.0       277.0              155               50.0               6.0            22.0          5.0
+fact dtypes {'Date': 'str', 'Value': 'float64', 'Department': 'float64', 'Cost Element ID': 'int64', 'Country/Region ID': 'float64', 'Business Area ID': 'float64', 'IT Sub Area ID': 'float64', 'Scenario ID': 'float64'}
+non-integer Department 0 nulls 0
+non-integer Cost Element ID 0 nulls 0
+non-integer Country/Region ID 0 nulls 0
+non-integer Business Area ID 0 nulls 0
+non-integer IT Sub Area ID 0 nulls 0
+non-integer Scenario ID 0 nulls 0
+orphans Department 0 dup keys 0 blank attrs 0
+orphans Cost_Element 0 dup keys 0 blank attrs 0
+orphans Country_Region 0 dup keys 0 blank attrs 0
+orphans Business_Area 0 dup keys 0 blank attrs 0
+orphans IT_Area 0 dup keys 0 blank attrs 0
+orphans Scenario 0 dup keys 0 blank attrs 0
+dates in fact ['2014-01-01', '2014-02-01', '2014-03-01', '2014-04-01', '2014-05-01', '2014-06-01', '2014-07-01', '2014-08-01', '2014-09-01', '2014-10-01', '2014-11-01', '2014-12-01']
+date dim years [np.int64(2011), np.int64(2012), np.int64(2013), np.int64(2014)]
+orphan dates 0
+dup fact rows 0 negative values 9810 zero values 9801
+  Scenario  Scenario ID ScenarioDescription
+0   Actual          1.0              Actual
+1      LE1          2.0   Latest Estimate 1
+2      LE2          3.0   Latest Estimate 2
+3      LE3          4.0   Latest Estimate 3
+4     Plan          5.0                Plan
+rows after joins 166216
+totals by scenario (M) {'Actual': 858.419, 'LE1': 809.426, 'LE2': 857.899, 'LE3': 866.978, 'Plan': 810.951}
+sum of all values (B) 4.2037
+rows by scenario {'Actual': 35993, 'LE2': 35764, 'LE3': 34457, 'LE1': 30392, 'Plan': 29610}
+Actual 858.42 Plan 810.95 Var 47.47 Var% 5.85
+== by IT Area
+Scenario        Actual    Plan     LE1     LE2     LE3    Var  VarPct
+IT Area                                                              
+BU Support      252.48  258.99  254.92  253.42  261.35  -6.51   -2.51
+Enablement       42.08   42.87   43.12   41.31   41.66  -0.79   -1.84
+Functional      265.74  290.21  291.82  275.00  286.75 -24.47   -8.43
+Governance       48.18   50.03   49.84   50.21   51.27  -1.85   -3.70
+Infrastructure  249.94  168.86  169.73  237.96  225.95  81.08   48.02
+== by Business Area
+Scenario                 Actual    Plan     LE1     LE2     LE3    Var  VarPct
+Business Area                                                                 
+BU                       126.14  135.63  135.78  129.46  137.22  -9.49   -7.00
+Distribution              48.16   50.03   49.94   50.21   51.27  -1.87   -3.74
+Infrastructure           255.27  176.81  177.91  243.28  231.15  78.46   44.37
+Manufacturing            129.07  132.61  131.73  129.62  133.56  -3.54   -2.67
+Office & Administrative  156.11  164.21  164.11  160.68  164.54  -8.10   -4.93
+R&D                      106.85  116.75  115.03  108.64  112.78  -9.90   -8.48
+Services                  36.82   34.91   34.94   36.01   36.46   1.91    5.47
+== by Sales Region
+Scenario       Actual    Plan     LE1     LE2     LE3    Var  VarPct
+Sales Region                                                        
+Africa & Asia    0.20    0.00    0.00    0.45    3.12   0.20     NaN
+Aus and NZ       6.80    7.32    7.31    6.74    7.52  -0.52   -7.14
+Canada           3.36    3.87    3.97    3.41    3.87  -0.51  -13.15
+Europe         111.76  104.66  106.96  111.48  107.83   7.10    6.78
+Latin America   11.84   13.62   13.69   12.15   12.13  -1.78  -13.08
+USA            724.46  681.48  677.49  723.67  732.52  42.98    6.31
+== by Cost Element Group
+Scenario             Actual    Plan     LE1     LE2     LE3    Var  VarPct
+Cost Element Group                                                        
+Administrative         0.00  -84.04  -75.19   -4.76  -17.52  84.04 -100.00
+CAPEX                 -7.90   -5.41   -4.68   -7.32   -6.04  -2.49   46.09
+Depr & Amort         198.29  218.31  210.54  201.09  205.52 -20.02   -9.17
+Hardware & Software  162.60  164.43  158.68  154.34  155.50  -1.84   -1.12
+Labor                455.48  466.17  467.24  465.09  474.37 -10.69   -2.29
+Other                 48.49   47.99   51.15   48.20   53.38   0.50    1.04
+Shared Services        1.46    3.49    1.68    1.25    1.78  -2.04  -58.29
+== by Month
+Scenario  Actual   Plan    LE1    LE2    LE3    Var  VarPct
+Month                                                      
+Jan        58.62  80.62  58.71  58.62  58.62 -22.00  -27.29
+Feb        65.63  66.86  65.80  65.63  65.63  -1.23   -1.84
+Mar        72.21  70.38  72.00  72.00  72.21   1.83    2.60
+Apr        66.36  68.58  68.40  66.36  66.36  -2.22   -3.24
+May        73.11  64.86  64.77  73.11  73.11   8.26   12.73
+Jun        73.46  69.83  69.38  73.46  73.46   3.63    5.20
+Jul        72.67  69.29  70.27  72.67  76.95   3.39    4.89
+Aug        68.61  63.63  67.76  68.61  77.14   4.99    7.84
+Sep        71.55  64.30  69.12  71.55  78.05   7.25   11.28
+Oct        69.56  64.81  68.77  79.71  80.66   4.75    7.34
+Nov        72.72  63.20  63.87  79.45  73.26   9.52   15.06
+Dec        93.91  64.61  70.59  76.71  71.53  29.30   45.35
+sub-areas over plan 17 total overspend (M) 99.53 top3 ['Core Infrastructure', 'Networking', 'Productivity'] top3 share of overspend % 82.9 top3 share of net variance % 173.9
+Scenario             Actual   Plan    Var
+IT Sub Area                              
+Core Infrastructure   29.23 -21.78  51.00
+Networking            50.62  28.78  21.84
+Productivity          65.66  55.98   9.68
+Distribution           9.81   5.25   4.56
+SSO                   11.32   8.43   2.88
+EIM                   11.09   8.22   2.87
+Innovation             2.94   0.93   2.02
+Vendor Management      6.96   5.78   1.18
+forecast Plan error vs actual % -5.53 abs error (M) 47.47
+forecast LE1 error vs actual % -5.71 abs error (M) 48.99
+forecast LE2 error vs actual % -0.06 abs error (M) 0.52
+forecast LE3 error vs actual % 1.0 abs error (M) 8.56
+sum of monthly abs error Plan 98.36
+sum of monthly abs error LE1 53.59
+sum of monthly abs error LE2 34.28
+sum of monthly abs error LE3 53.31
+VPs total 58 VPs with actual or plan 58 VPs with any fact row 58 VPs in Department.csv 63
+VPs over plan (Var>0) 33 VPs with Actual rows 58 VPs with Plan rows 50
+of VPs with actual or plan: over 33 of 58
+of VPs with both: over 25 of 49
+VPs with actual but no plan ['Bo Jones', 'Brian Jinx', 'Chuck Taylor', 'Dan Black', 'Jen Froind', 'Luke Tracy', 'Qui Lu', 'Sam Gates', 'Tom Sale']
+VPs with plan but no actual []
+Scenario         Actual   Plan     Var
+VP                                    
+Jim Wheeler      -85.90  36.72 -122.62
+Jim Biggs         37.00  58.05  -21.05
+Lucilla Johnson   27.44  35.03   -7.59
+June Beck         62.89  70.05   -7.16
+Sam Danks         69.44  76.50   -7.06
+Scenario     Actual   Plan     Var
+VP                                
+Mort Torres   28.62  19.83    8.78
+Nora Jones    93.96  85.12    8.84
+Brian Jinx    17.74   0.00   17.74
+Drew Judsen    0.77 -45.13   45.90
+Sara Berg    109.18   3.70  105.49
+Jim Wheeler {'Actual': -85.9, 'Plan': 36.72, 'LE1': 36.55, 'LE2': -37.4, 'LE3': -21.49}
+departments with rows 410 over plan 237
+Africa & Asia {'Actual': 0.202, 'Plan': 0.0}
+cost groups {'Actual': {'Administrative': 0.0, 'CAPEX': -7.9, 'Depr & Amort': 198.29, 'Hardware & Software': 162.6, 'Labor': 455.48, 'Other': 48.49, 'Shared Services': 1.46}, 'Plan': {'Administrative': -84.04, 'CAPEX': -5.41, 'Depr & Amort': 218.31, 'Hardware & Software': 164.43, 'Labor': 466.17, 'Other': 47.99, 'Shared Services': 3.49}}
+YTD Dec equals full year True
+blank attrs in joined fact 0
+sum over IT areas = total True
+Scenario                Actual    Plan    Var  VarPct
+Country/Region                                       
+Italy                     7.59    9.64  -2.05   -21.3
+Brazil                    6.04    7.73  -1.69   -21.9
+France                   19.00   20.54  -1.54    -7.5
+Ireland                   5.92    7.17  -1.25   -17.4
+New Zeland                6.80    7.32  -0.52    -7.1
+Canada                    3.36    3.87  -0.51   -13.1
+Netherlands               0.59    0.77  -0.18   -22.9
+Puerto Rico              10.03   10.14  -0.11    -1.1
+Mexico                    5.80    5.89  -0.09    -1.5
+South African Republic   -0.03    0.00  -0.03     NaN
+Japan                     0.00    0.00   0.00     NaN
+China                     0.00    0.00   0.00     NaN
+Russia                    0.00    0.00   0.00     NaN
+Croatia                   0.00    0.00   0.00     NaN
+Bosnia                    0.00    0.00   0.00     NaN
+Slovakia                  0.03    0.00   0.03     NaN
+Romania                   0.04    0.00   0.04     NaN
+Norway                    0.05    0.00   0.05     NaN
+Slovenia                  0.06    0.00   0.06     NaN
+Hungary                   0.07    0.00   0.07     NaN
+Finland                   0.08    0.00   0.08     NaN
+Czech Republic            0.08    0.00   0.08     NaN
+Sweden                    0.10    0.00   0.10     NaN
+Turkey                    0.11    0.00   0.11     NaN
+Israel                    0.13    0.00   0.13     NaN
+Poland                    0.13    0.00   0.13     NaN
+Denmark                   0.15    0.00   0.15     NaN
+Austria                   1.93    1.70   0.23    13.4
+Portugal                  0.32    0.00   0.32     NaN
+Belgium                   7.80    6.90   0.90    13.0
+Switzerland               3.56    2.29   1.28    55.8
+Spain                     7.61    4.94   2.67    54.0
+United Kingdom           44.37   41.52   2.85     6.9
+Germany                  12.26    9.18   3.08    33.5
+USA                     714.43  671.34  43.09     6.4
+== Infrastructure sub areas
+Scenario             Actual   Plan    Var
+IT Sub Area                              
+Core Infrastructure   29.23 -21.78  51.00
+Networking            50.62  28.78  21.84
+Productivity          65.66  55.98   9.68
+SSO                   11.32   8.43   2.88
+Licensing              0.00   0.00   0.00
+Hosting               31.06  31.35  -0.29
+Help Desk             15.66  16.64  -0.99
+Data Centers          46.39  49.45  -3.06
+== Infrastructure cost groups
+Scenario             Actual    Plan    Var
+Cost Element Group                        
+Administrative         0.00  -72.95  72.95
+Other                 29.86    9.99  19.87
+Hardware & Software   74.19   72.78   1.41
+Shared Services        0.40    0.18   0.22
+CAPEX                  0.03    0.00   0.03
+Depr & Amort          17.17   23.07  -5.91
+Labor                128.30  135.80  -7.50

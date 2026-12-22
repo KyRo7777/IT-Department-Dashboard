@@ -1,0 +1,27 @@
+relationship b2e62a0b-b5a2-48ad-4a55-61cedd011c75
+	fromColumn: Fact.Date
+	toColumn: Date.Date
+
+relationship 70fe77ab-29fd-7bb1-12cc-f45569928635
+	fromColumn: Fact.Department
+	toColumn: Department.Department
+
+relationship 045782df-d13e-3294-4ab7-0da609554c4b
+	fromColumn: Fact.'Cost Element ID'
+	toColumn: 'Cost Element'.'Cost Element ID'
+
+relationship 94df825d-45e5-3153-4314-2e2cb5fad785
+	fromColumn: Fact.'Country/Region ID'
+	toColumn: Country.'Country/Region ID'
+
+relationship bbc90f91-15a9-da85-a326-cb32ad446640
+	fromColumn: Fact.'Business Area ID'
+	toColumn: 'Business Area'.'Business Area ID'
+
+relationship fb7b146d-b587-3643-3018-b35a4f207b55
+	fromColumn: Fact.'IT Sub Area ID'
+	toColumn: 'IT Area'.'IT Sub Area ID'
+
+relationship 4623379c-b05c-d821-0379-ad3aae21761a
+	fromColumn: Fact.'Scenario ID'
+	toColumn: Scenario.'Scenario ID'

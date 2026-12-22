@@ -1,0 +1,42 @@
+table Country
+	lineageTag: 9c239fe7-732c-f0ab-f278-768d64c44b4c
+
+	column 'Sales Region'
+		dataType: string
+		lineageTag: aa825fbe-bbeb-e42f-80d4-3e6c7be0b2c1
+		summarizeBy: none
+		sourceColumn: Sales Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Country/Region'
+		dataType: string
+		dataCategory: Country
+		lineageTag: 8b43eac0-acd8-62df-e4ff-5e59c345cb5d
+		summarizeBy: none
+		sourceColumn: Country/Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Country/Region ID'
+		dataType: int64
+		isHidden
+		lineageTag: 4cfdaa52-6aa5-e6c6-a657-2e350c9d113c
+		summarizeBy: none
+		sourceColumn: Country/Region ID
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Country = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "Country_Region.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Numbers = Table.TransformColumnTypes(Headers, {{"Country/Region ID", type number}}, "en-US"),
+				    Whole = Table.TransformColumnTypes(Numbers, {{"Country/Region ID", Int64.Type}}),
+				    Text = Table.TransformColumns(Whole, {{"Sales Region", Text.Trim, type text}, {"Country/Region", Text.Trim, type text}})
+				in
+				    Text
+
+	annotation PBI_ResultType = Table

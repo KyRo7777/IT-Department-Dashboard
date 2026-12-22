@@ -1,0 +1,43 @@
+table Scenario
+	lineageTag: 9c8b0a6a-b3f1-19a4-9e66-260420ad3f15
+
+	column Scenario
+		dataType: string
+		lineageTag: 0718c6b4-ad48-96c3-1e0c-6a77ca6800dd
+		summarizeBy: none
+		sourceColumn: Scenario
+		sortByColumn: 'Scenario ID'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Scenario ID'
+		dataType: int64
+		isHidden
+		lineageTag: 2605f0c9-a76f-bcf2-0717-0ca38f8f20c2
+		summarizeBy: none
+		sourceColumn: Scenario ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Scenario Description'
+		dataType: string
+		lineageTag: 3e0d690e-6536-664c-1014-67ea7ebc3327
+		summarizeBy: none
+		sourceColumn: Scenario Description
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Scenario = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "Scenario.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Numbers = Table.TransformColumnTypes(Headers, {{"Scenario ID", type number}}, "en-US"),
+				    Whole = Table.TransformColumnTypes(Numbers, {{"Scenario ID", Int64.Type}}),
+				    Text = Table.TransformColumns(Whole, {{"Scenario", Text.Trim, type text}, {"ScenarioDescription", Text.Trim, type text}}),
+				    Renamed = Table.RenameColumns(Text, {{"ScenarioDescription", "Scenario Description"}})
+				in
+				    Renamed
+
+	annotation PBI_ResultType = Table

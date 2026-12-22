@@ -1,0 +1,258 @@
+table Fact
+	lineageTag: 01a79257-0912-7126-bf54-fe01cba0190a
+
+	/// Actual spend: only the Actual scenario.
+	measure Actual = CALCULATE(SUM(Fact[Value]), Scenario[Scenario] = "Actual")
+		formatString: \$#,0.0,,"M";-\$#,0.0,,"M";\$0.0"M"
+		displayFolder: 1 Spend
+		lineageTag: a284bdc3-75fb-b41d-327a-3fe19422e9a6
+
+	measure Plan = CALCULATE(SUM(Fact[Value]), Scenario[Scenario] = "Plan")
+		formatString: \$#,0.0,,"M";-\$#,0.0,,"M";\$0.0"M"
+		displayFolder: 1 Spend
+		lineageTag: d4673e71-1508-8ad4-8673-67a79c796fcc
+
+	/// Latest Estimate 1.
+	measure LE1 = CALCULATE(SUM(Fact[Value]), Scenario[Scenario] = "LE1")
+		formatString: \$#,0.0,,"M";-\$#,0.0,,"M";\$0.0"M"
+		displayFolder: 3 Forecasts
+		lineageTag: af139285-d2f5-5f36-37b7-f9d4060f4a4e
+
+	measure LE2 = CALCULATE(SUM(Fact[Value]), Scenario[Scenario] = "LE2")
+		formatString: \$#,0.0,,"M";-\$#,0.0,,"M";\$0.0"M"
+		displayFolder: 3 Forecasts
+		lineageTag: 3a85ba5b-7745-861b-496c-acf23bdd3311
+
+	measure LE3 = CALCULATE(SUM(Fact[Value]), Scenario[Scenario] = "LE3")
+		formatString: \$#,0.0,,"M";-\$#,0.0,,"M";\$0.0"M"
+		displayFolder: 3 Forecasts
+		lineageTag: 0db001e6-9355-f40a-2fc6-02a45666c4d4
+
+	/// Actual minus Plan. Positive means over plan.
+	measure Variance = [Actual] - [Plan]
+		formatString: +\$#,0.0,,"M";-\$#,0.0,,"M";\$0.0"M"
+		displayFolder: 1 Spend
+		lineageTag: dc4aad0c-ddf9-c9fc-e144-aac0b81e0873
+
+	measure 'Variance %' = DIVIDE([Variance], [Plan])
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 1 Spend
+		lineageTag: 36eda4c0-ba72-a403-d172-fffcb5c402b6
+
+	/// ALL(Date) lets the year-to-date run work when rows are months of the Date table.
+	measure 'Actual YTD' = TOTALYTD([Actual], 'Date'[Date], ALL('Date'))
+		formatString: \$#,0.0,,"M";-\$#,0.0,,"M";\$0.0"M"
+		displayFolder: 2 Year to date
+		lineageTag: 76e5c328-38ad-c516-de7c-e22d57e24765
+
+	measure 'Plan YTD' = TOTALYTD([Plan], 'Date'[Date], ALL('Date'))
+		formatString: \$#,0.0,,"M";-\$#,0.0,,"M";\$0.0"M"
+		displayFolder: 2 Year to date
+		lineageTag: 49062573-74a9-683b-f79f-29c0d93bf213
+
+	measure 'Variance YTD' = [Actual YTD] - [Plan YTD]
+		formatString: +\$#,0.0,,"M";-\$#,0.0,,"M";\$0.0"M"
+		displayFolder: 2 Year to date
+		lineageTag: 99168e31-ebae-b625-eb7a-1b62dc89b452
+
+	/// How far the estimate was from the final actual.
+	measure 'Plan Error %' = DIVIDE([Plan] - [Actual], [Actual])
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 3 Forecasts
+		lineageTag: a084458c-93e2-b9d7-6532-b75c733b5ee1
+
+	measure 'LE1 Error %' = DIVIDE([LE1] - [Actual], [Actual])
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 3 Forecasts
+		lineageTag: fc82b0ed-c044-9021-f763-f53c68728404
+
+	measure 'LE2 Error %' = DIVIDE([LE2] - [Actual], [Actual])
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 3 Forecasts
+		lineageTag: fd325298-1595-1365-6db6-207cb8a52e26
+
+	measure 'LE3 Error %' = DIVIDE([LE3] - [Actual], [Actual])
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 3 Forecasts
+		lineageTag: c610b17a-cae8-19e2-4d07-92bb802151c5
+
+	measure 'LE1 Abs Error' = ABS([LE1] - [Actual])
+		formatString: \$#,0.0,,"M";-\$#,0.0,,"M";\$0.0"M"
+		displayFolder: 3 Forecasts
+		lineageTag: 17aeab7d-9610-b961-6ec0-ad9cefb85429
+
+	measure 'LE3 Abs Error' = ABS([LE3] - [Actual])
+		formatString: \$#,0.0,,"M";-\$#,0.0,,"M";\$0.0"M"
+		displayFolder: 3 Forecasts
+		lineageTag: 8544d02d-d920-1db7-b58c-1c3b430c29f3
+
+	measure 'Over Plan Flag' = IF([Variance] > 0, "Over", "Under")
+		displayFolder: 4 Accountability
+		lineageTag: 53331a7d-b422-52a4-9143-5e93ff2fae4c
+
+	/// Red when over plan, green when under. Used by conditional formatting.
+	measure 'Variance Color' = IF([Variance] > 0, "#C62828", "#2E7D32")
+		displayFolder: 5 Formatting
+		lineageTag: 7850db9a-56d6-8ef0-02ac-2287f952ef4f
+
+	measure 'VPs Over Plan' = COUNTROWS(FILTER(VALUES(Department[VP]), [Variance] > 0))
+		formatString: 0
+		displayFolder: 4 Accountability
+		lineageTag: 98d2f08d-5c4b-1191-e074-a53fd68a484e
+
+	measure 'VPs With Plan Over Plan' = COUNTROWS(FILTER(VALUES(Department[VP]), [Actual] <> 0 && [Plan] <> 0 && [Variance] > 0))
+		formatString: 0
+		displayFolder: 4 Accountability
+		lineageTag: 48c137f8-e23c-f3be-c910-987b45c37e06
+
+	measure 'VPs With Spend' = COUNTROWS(FILTER(VALUES(Department[VP]), NOT ISBLANK(CALCULATE(COUNTROWS(Fact)))))
+		formatString: 0
+		displayFolder: 4 Accountability
+		lineageTag: 6398c642-1f96-03e5-9981-7dc5a98bf8c5
+
+	measure 'VPs Without Plan' = COUNTROWS(FILTER(VALUES(Department[VP]), [Actual] <> 0 && ([Plan] = 0 || ISBLANK([Plan])))) + 0
+		formatString: 0
+		displayFolder: 4 Accountability
+		lineageTag: feaae2fb-07d9-6d59-f1d3-1671dae6a9ae
+
+	/// Pareto: share of the gross overspend that comes from the 3 IT sub areas with the largest overspend.
+	measure 'Top 3 Sub Area Share of Overspend' =
+			VAR t = ADDCOLUMNS(VALUES('IT Area'[IT Sub Area]), "@v", [Variance])
+			VAR over = FILTER(t, [@v] > 0)
+			RETURN DIVIDE(SUMX(TOPN(3, over, [@v], DESC), [@v]), SUMX(over, [@v]))
+		formatString: 0.0%
+		displayFolder: 4 Accountability
+		lineageTag: 76811938-9e0a-b005-10d8-ce8066a5e014
+
+	/// Adds every scenario together. Shown only to prove that the real measures filter Scenario.
+	measure 'All Scenarios Sum (wrong)' = SUM(Fact[Value])
+		formatString: \$#,0.00,,,"B"
+		displayFolder: 6 Checks
+		lineageTag: 72bb1ec7-3c12-62f2-2b7e-939e2ffc1a8a
+
+	measure 'Orphan Fact Rows' =
+			COUNTROWS(FILTER(Fact,
+			    ISBLANK(RELATED(Department[VP])) || ISBLANK(RELATED('Cost Element'[Cost Element Group])) || ISBLANK(RELATED(Country[Sales Region]))
+			    || ISBLANK(RELATED('Business Area'[Business Area])) || ISBLANK(RELATED('IT Area'[IT Area])) || ISBLANK(RELATED(Scenario[Scenario])) || ISBLANK(RELATED('Date'[Month])))) + 0
+		formatString: 0
+		displayFolder: 6 Checks
+		lineageTag: 0dd8a05b-6f18-db5a-bac2-835ec144bec1
+
+	/// The Administrative cost group is planned as a credit (negative) but never booked as an actual.
+	measure 'Plan Administrative Credit' = CALCULATE([Plan], 'Cost Element'[Cost Element Group] = "Administrative")
+		formatString: +\$#,0.0,,"M";-\$#,0.0,,"M";\$0.0"M"
+		displayFolder: 7 Planned credit
+		lineageTag: cce24f10-5033-8504-e4ae-a3017a780835
+
+	measure 'Plan excl. Administrative' = CALCULATE([Plan], 'Cost Element'[Cost Element Group] <> "Administrative")
+		formatString: \$#,0.0,,"M";-\$#,0.0,,"M";\$0.0"M"
+		displayFolder: 7 Planned credit
+		lineageTag: 5e87824f-73f6-9099-b7ec-ddb1530bc4fd
+
+	measure 'Actual excl. Administrative' = CALCULATE([Actual], 'Cost Element'[Cost Element Group] <> "Administrative")
+		formatString: \$#,0.0,,"M";-\$#,0.0,,"M";\$0.0"M"
+		displayFolder: 7 Planned credit
+		lineageTag: afc641a3-1238-3e4d-3eb8-5102311448ed
+
+	/// The variance once the never-booked Administrative credit is left out of both sides.
+	measure 'Variance excl. Administrative' = [Actual excl. Administrative] - [Plan excl. Administrative]
+		formatString: +\$#,0.0,,"M";-\$#,0.0,,"M";\$0.0"M"
+		displayFolder: 7 Planned credit
+		lineageTag: 0c556c99-141c-835c-da7b-cb1bbf19619f
+
+	measure 'Variance % excl. Administrative' = DIVIDE([Variance excl. Administrative], [Plan excl. Administrative])
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 7 Planned credit
+		lineageTag: 45f0e83a-bb75-c7f8-4e2c-67a23c8084cf
+
+	measure 'Variance excl. Admin Color' = IF([Variance excl. Administrative] > 0, "#C62828", "#2E7D32")
+		displayFolder: 5 Formatting
+		lineageTag: 78ef0f6e-0b19-15a8-b0c7-7c8896a953db
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: mmm yyyy
+		lineageTag: 510731cf-bd31-0cba-9ce8-9d625b1dc8c1
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column Value
+		dataType: double
+		isHidden
+		formatString: #,0
+		lineageTag: c6cae90a-1c5a-d99c-5f32-44612b57443f
+		summarizeBy: sum
+		sourceColumn: Value
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department
+		dataType: int64
+		isHidden
+		lineageTag: 2b85450e-990e-3fd5-1b7d-013c6ac440aa
+		summarizeBy: none
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Cost Element ID'
+		dataType: int64
+		isHidden
+		lineageTag: 751ab8d5-3f17-9658-922a-55be120f2c02
+		summarizeBy: none
+		sourceColumn: Cost Element ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Country/Region ID'
+		dataType: int64
+		isHidden
+		lineageTag: f1015dd6-9def-66f3-6b8d-2399cf25cc14
+		summarizeBy: none
+		sourceColumn: Country/Region ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Business Area ID'
+		dataType: int64
+		isHidden
+		lineageTag: dd7b9048-d428-98a5-f39c-1b4043c54904
+		summarizeBy: none
+		sourceColumn: Business Area ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'IT Sub Area ID'
+		dataType: int64
+		isHidden
+		lineageTag: 34934fe9-053d-869d-8dba-0339ccba3c13
+		summarizeBy: none
+		sourceColumn: IT Sub Area ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Scenario ID'
+		dataType: int64
+		isHidden
+		lineageTag: 93689b05-6a1f-8a40-abb1-948b2188eefe
+		summarizeBy: none
+		sourceColumn: Scenario ID
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "Fact.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Numbers = Table.TransformColumnTypes(Headers, {{"Value", type number}, {"Department", type number}, {"Cost Element ID", type number}, {"Country/Region ID", type number}, {"Business Area ID", type number}, {"IT Sub Area ID", type number}, {"Scenario ID", type number}}, "en-US"),
+				    Whole = Table.TransformColumnTypes(Numbers, {{"Department", Int64.Type}, {"Cost Element ID", Int64.Type}, {"Country/Region ID", Int64.Type}, {"Business Area ID", Int64.Type}, {"IT Sub Area ID", Int64.Type}, {"Scenario ID", Int64.Type}}),
+				    Dates = Table.TransformColumnTypes(Whole, {{"Date", type date}}, "en-US")
+				in
+				    Dates
+
+	annotation PBI_ResultType = Table

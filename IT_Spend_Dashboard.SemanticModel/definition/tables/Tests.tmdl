@@ -1,0 +1,212 @@
+table Tests
+	lineageTag: 72726bc1-2b27-f98a-668b-621ba28178f9
+
+	/// The value this model gives for each guide check, worked out with live measures.
+	measure Found =
+			VAR c = SELECTEDVALUE(Tests[Check ID])
+			RETURN
+			    CALCULATE(
+			        SWITCH(c,
+			            "T01", [Actual] / 1000000,
+			            "T02", [Plan] / 1000000,
+			            "T03", [Variance] / 1000000,
+			            "T04", [Variance %] * 100,
+			            "T05", [All Scenarios Sum (wrong)] / 1000000000,
+			            "T06", [Orphan Fact Rows] + 0,
+			            "T07", (CALCULATE([Actual YTD], 'Date'[Date] = DATE(2014, 12, 1)) - [Actual]) / 1000000,
+			            "T08", (SUMX(VALUES('IT Area'[IT Area]), [Actual]) - [Actual]) / 1000000,
+			            "T09", CALCULATE([Actual], 'IT Area'[IT Area] = "Infrastructure") / 1000000,
+			            "T10", CALCULATE([Plan], 'IT Area'[IT Area] = "Infrastructure") / 1000000,
+			            "T11", CALCULATE([Variance], 'IT Area'[IT Area] = "Infrastructure") / 1000000,
+			            "T12", CALCULATE([Variance %], 'IT Area'[IT Area] = "Infrastructure") * 100,
+			            "T13", CALCULATE([Variance], 'IT Area'[IT Area] = "Functional") / 1000000,
+			            "T14", CALCULATE([Variance %], 'IT Area'[IT Area] = "Functional") * 100,
+			            "T15", CALCULATE([Variance], 'IT Area'[IT Area] = "BU Support") / 1000000,
+			            "T16", CALCULATE([Variance], 'IT Area'[IT Area] = "Governance") / 1000000,
+			            "T17", CALCULATE([Variance], 'IT Area'[IT Area] = "Enablement") / 1000000,
+			            "T18", CALCULATE([Variance], 'Business Area'[Business Area] = "Infrastructure") / 1000000,
+			            "T19", CALCULATE([Variance %], 'Business Area'[Business Area] = "Infrastructure") * 100,
+			            "T20", CALCULATE([Variance %], 'Business Area'[Business Area] = "R&D") * 100,
+			            "T21", CALCULATE([Variance %], 'Business Area'[Business Area] = "BU") * 100,
+			            "T22", CALCULATE([Variance %], 'Business Area'[Business Area] = "Office & Administrative") * 100,
+			            "T23", CALCULATE([Variance %], 'Date'[Month] = "Jan") * 100,
+			            "T24", CALCULATE([Variance], 'Date'[Month] = "Dec") / 1000000,
+			            "T25", CALCULATE([Variance %], 'Date'[Month] = "Dec") * 100,
+			            "T26", CALCULATE([Variance %], 'Date'[Month] = "May") * 100,
+			            "T27", CALCULATE([Variance %], 'Date'[Month] = "Sep") * 100,
+			            "T28", CALCULATE([Variance %], 'Date'[Month] = "Nov") * 100,
+			            "T29", CALCULATE([Variance], Country[Sales Region] = "USA") / 1000000,
+			            "T30", CALCULATE([Variance %], Country[Sales Region] = "USA") * 100,
+			            "T31", CALCULATE([Variance], Country[Sales Region] = "Europe") / 1000000,
+			            "T32", CALCULATE([Variance %], Country[Sales Region] = "Europe") * 100,
+			            "T33", CALCULATE([Variance %], Country[Sales Region] = "Latin America") * 100,
+			            "T34", CALCULATE([Variance %], Country[Sales Region] = "Canada") * 100,
+			            "T35", CALCULATE([Actual], Country[Sales Region] = "Africa & Asia") / 1000000,
+			            "T36", CALCULATE([Plan], Country[Sales Region] = "Africa & Asia") / 1000000 + 0,
+			            "T37", [Plan Error %] * 100,
+			            "T38", [LE1 Error %] * 100,
+			            "T39", [LE2 Error %] * 100,
+			            "T40", [LE3 Error %] * 100,
+			            "T41", IF([LE3 Abs Error] < [LE1 Abs Error], 1, 0),
+			            "T42", [VPs With Spend] + 0,
+			            "T43", [VPs Over Plan] + 0,
+			            "T44", [VPs With Plan Over Plan] + 0,
+			            "T45", CALCULATE([Actual], Department[VP] = "Jim Wheeler") / 1000000,
+			            "T46", CALCULATE([Plan], Department[VP] = "Jim Wheeler") / 1000000,
+			            "T47", CALCULATE([Plan], 'Cost Element'[Cost Element Group] = "Administrative") / 1000000,
+			            "T48", CALCULATE([Actual], 'Cost Element'[Cost Element Group] = "Administrative") / 1000000 + 0,
+			            BLANK()),
+			        REMOVEFILTERS())
+		formatString: #,0.000
+		lineageTag: 2a2d2d9f-d6f1-3beb-2381-5df52cd802b9
+
+	measure Difference = IF(ISBLANK([Found]), BLANK(), [Found] - SELECTEDVALUE(Tests[Expected]))
+		formatString: +#,0.000;-#,0.000;0.000
+		lineageTag: f695457e-bd14-7b55-be25-8c1cbe3a0bdf
+
+	measure Result =
+			VAR f = [Found]
+			VAR d = ABS(f - SELECTEDVALUE(Tests[Expected]))
+			RETURN IF(ISBLANK(f), BLANK(), IF(d <= SELECTEDVALUE(Tests[Tolerance]) + 0.0000001, "Match", "Differs (see note)"))
+		lineageTag: 84f605ff-0393-8dc8-2629-5efec96b0e87
+
+	measure 'Result Color' = IF([Result] = "Match", "#2E7D32", "#C62828")
+		lineageTag: 46868a83-7a61-e964-4636-ffb42f6e3578
+
+	measure 'Checks Matching' = COUNTROWS(FILTER(VALUES(Tests[Check ID]), [Result] = "Match"))
+		formatString: 0
+		lineageTag: 71bbd142-7d93-bfc7-df4b-52a2c628d8d1
+
+	measure 'Checks Total' = COUNTROWS(Tests)
+		formatString: 0
+		lineageTag: e9973588-2b3a-26f5-91e1-ef780370f21d
+
+	measure 'Checks Summary' = [Checks Matching] & " of " & [Checks Total] & " guide values match. The others are explained in the Note column."
+		lineageTag: c345a82a-b8d9-2f1e-2e73-967ff8934621
+
+	column 'Check ID'
+		dataType: string
+		lineageTag: cf976e93-b851-cb1b-586f-d0e5211da0e2
+		summarizeBy: none
+		sourceColumn: [Check ID]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Order
+		dataType: int64
+		formatString: 0
+		lineageTag: bf169320-8197-037a-6d66-28e3bb96c2b7
+		summarizeBy: none
+		sourceColumn: [Order]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Area
+		dataType: string
+		lineageTag: 5cdf2673-0bfa-470e-94ee-3bb50e7a83fb
+		summarizeBy: none
+		sourceColumn: [Area]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Check
+		dataType: string
+		lineageTag: 7cf276e8-c79b-7eb4-f9b9-e18c6e00f1e4
+		summarizeBy: none
+		sourceColumn: [Check]
+		sortByColumn: Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Guide says'
+		dataType: string
+		lineageTag: 6683cb1a-d706-3c4e-af24-99084295b77f
+		summarizeBy: none
+		sourceColumn: [Guide says]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Expected
+		dataType: double
+		formatString: #,0.000
+		lineageTag: ef2e14c6-12ac-da98-7b8b-502b3f752d1c
+		summarizeBy: none
+		sourceColumn: [Expected]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tolerance
+		dataType: double
+		formatString: 0.000
+		lineageTag: 72163f1d-5abb-7341-f676-71ce7bd2d6c1
+		summarizeBy: none
+		sourceColumn: [Tolerance]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Note
+		dataType: string
+		lineageTag: ddbd1621-636d-aac0-c5cb-20c65e8731ec
+		summarizeBy: none
+		sourceColumn: [Note]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Tests = calculated
+		mode: import
+		source =
+				DATATABLE(
+				    "Check ID", STRING, "Order", INTEGER, "Area", STRING, "Check", STRING, "Guide says", STRING, "Expected", DOUBLE, "Tolerance", DOUBLE, "Note", STRING,
+				    {
+				        {"T01", 1, "Totals", "Actual ($M)", "$858.4 M", 858.4, 0.05, ""},
+				        {"T02", 2, "Totals", "Plan ($M)", "$811.0 M", 811, 0.05, ""},
+				        {"T03", 3, "Totals", "Variance ($M)", "+$47.4 M", 47.4, 0.05, "The exact variance is +47.47 M, which rounds to +47.5 M. The guide cut it off at 47.4."},
+				        {"T04", 4, "Totals", "Variance (% of plan)", "+5.8%", 5.8, 0.05, "The exact variance is +5.85% of plan, which rounds to +5.9%. The guide cut it off at 5.8%."},
+				        {"T05", 5, "Model", "Sum of Value with every scenario mixed ($B)", "about 4.2 B (a wrong number)", 4.2, 0.05, "Proves why every measure must filter Scenario."},
+				        {"T06", 6, "Model", "Fact rows with no matching dimension row", "0 orphans", 0, 0, ""},
+				        {"T07", 7, "Model", "Actual YTD in December minus full-year Actual ($M)", "Equal", 0, 0.000001, ""},
+				        {"T08", 8, "Model", "Sum of Actual over IT areas minus the total ($M)", "Equal", 0, 0.000001, ""},
+				        {"T09", 9, "IT Area", "Infrastructure actual ($M)", "$249.9 M", 249.9, 0.05, ""},
+				        {"T10", 10, "IT Area", "Infrastructure plan ($M)", "$168.9 M", 168.9, 0.05, ""},
+				        {"T11", 11, "IT Area", "Infrastructure variance ($M)", "+$81.1 M", 81.1, 0.05, ""},
+				        {"T12", 12, "IT Area", "Infrastructure variance (%)", "+48%", 48, 0.5, ""},
+				        {"T13", 13, "IT Area", "Functional variance ($M)", "-$24.5 M", -24.5, 0.05, ""},
+				        {"T14", 14, "IT Area", "Functional variance (%)", "-8.4%", -8.4, 0.05, ""},
+				        {"T15", 15, "IT Area", "BU Support variance ($M)", "-$6.5 M", -6.5, 0.05, ""},
+				        {"T16", 16, "IT Area", "Governance variance ($M)", "-$1.8 M", -1.8, 0.05, ""},
+				        {"T17", 17, "IT Area", "Enablement variance ($M)", "-$0.8 M", -0.8, 0.05, ""},
+				        {"T18", 18, "Business Area", "Infrastructure variance ($M)", "+$78.5 M", 78.5, 0.05, ""},
+				        {"T19", 19, "Business Area", "Infrastructure variance (%)", "+44%", 44, 0.5, ""},
+				        {"T20", 20, "Business Area", "R&D variance (%)", "-8.5%", -8.5, 0.05, ""},
+				        {"T21", 21, "Business Area", "BU variance (%)", "-7.0%", -7, 0.05, ""},
+				        {"T22", 22, "Business Area", "Office & Administrative variance (%)", "-4.9%", -4.9, 0.05, ""},
+				        {"T23", 23, "Month", "January variance (%)", "-27%", -27, 0.5, ""},
+				        {"T24", 24, "Month", "December variance ($M)", "+$29.3 M", 29.3, 0.05, ""},
+				        {"T25", 25, "Month", "December variance (%)", "+45%", 45, 0.5, ""},
+				        {"T26", 26, "Month", "May variance (%)", "+12.7%", 12.7, 0.05, ""},
+				        {"T27", 27, "Month", "September variance (%)", "+11.3%", 11.3, 0.05, ""},
+				        {"T28", 28, "Month", "November variance (%)", "+15.1%", 15.1, 0.05, ""},
+				        {"T29", 29, "Region", "USA variance ($M)", "+$43 M", 43, 0.5, ""},
+				        {"T30", 30, "Region", "USA variance (%)", "+6.3%", 6.3, 0.05, ""},
+				        {"T31", 31, "Region", "Europe variance ($M)", "+$7.1 M", 7.1, 0.05, ""},
+				        {"T32", 32, "Region", "Europe variance (%)", "+6.8%", 6.8, 0.05, ""},
+				        {"T33", 33, "Region", "Latin America variance (%)", "-13%", -13, 0.5, ""},
+				        {"T34", 34, "Region", "Canada variance (%)", "-13%", -13, 0.5, ""},
+				        {"T35", 35, "Region", "Africa & Asia actual ($M)", "$0.2 M", 0.2, 0.05, ""},
+				        {"T36", 36, "Region", "Africa & Asia plan ($M)", "no plan", 0, 0, ""},
+				        {"T37", 37, "Forecast", "Plan error against actual (%)", "-5.5%", -5.5, 0.05, ""},
+				        {"T38", 38, "Forecast", "LE1 error against actual (%)", "-5.7%", -5.7, 0.05, ""},
+				        {"T39", 39, "Forecast", "LE2 error against actual (%)", "within 0.1%", 0, 0.1, ""},
+				        {"T40", 40, "Forecast", "LE3 error against actual (%)", "within 1.0%", 1, 0.05, ""},
+				        {"T41", 41, "Forecast", "LE3 absolute error is smaller than LE1 (1 = yes)", "the later estimate is closer", 1, 0, ""},
+				        {"T42", 42, "VPs", "VPs with spending lines", "58 VPs", 58, 0, ""},
+				        {"T43", 43, "VPs", "VPs over plan (all VPs)", "25 of the 58", 25, 0, "33 of the 58 VPs are over plan. The guide's 25 counts only the 49 VPs that have both an actual and a plan (next line); the other 8 over-plan VPs have actuals but no plan at all."},
+				        {"T44", 44, "VPs", "VPs over plan, counting only VPs with both an actual and a plan", "25", 25, 0, "This is the base the guide's 25 really uses: 25 of 49 VPs, not 25 of 58."},
+				        {"T45", 45, "VPs", "Jim Wheeler actual ($M)", "-$85.9 M", -85.9, 0.05, ""},
+				        {"T46", 46, "VPs", "Jim Wheeler plan ($M)", "$36.7 M", 36.7, 0.05, ""},
+				        {"T47", 47, "Cost group", "Administrative plan ($M)", "-$84 M", -84, 0.5, ""},
+				        {"T48", 48, "Cost group", "Administrative actual ($M)", "no actuals", 0, 0, ""}
+				    }
+				)
+
+	annotation PBI_ResultType = Table

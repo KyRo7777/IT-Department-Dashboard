@@ -1,0 +1,23 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["DataFolder","Fact","Date","Department","Cost Element","Country","Business Area","IT Area","Scenario"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+ref table Fact
+ref table Date
+ref table Department
+ref table 'Cost Element'
+ref table Country
+ref table 'Business Area'
+ref table 'IT Area'
+ref table Scenario
+ref table Tests
+
+ref cultureInfo en-US

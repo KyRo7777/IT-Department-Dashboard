@@ -1,0 +1,386 @@
+[
+ {
+  "id": "T01",
+  "area": "Totals",
+  "check": "Actual ($M)",
+  "guide": "$858.4 M",
+  "expected": 858.4,
+  "tol": 0.05
+ },
+ {
+  "id": "T02",
+  "area": "Totals",
+  "check": "Plan ($M)",
+  "guide": "$811.0 M",
+  "expected": 811,
+  "tol": 0.05
+ },
+ {
+  "id": "T03",
+  "area": "Totals",
+  "check": "Variance ($M)",
+  "guide": "+$47.4 M",
+  "expected": 47.4,
+  "tol": 0.05
+ },
+ {
+  "id": "T04",
+  "area": "Totals",
+  "check": "Variance (% of plan)",
+  "guide": "+5.8%",
+  "expected": 5.8,
+  "tol": 0.05
+ },
+ {
+  "id": "T05",
+  "area": "Model",
+  "check": "Sum of Value with every scenario mixed ($B)",
+  "guide": "about 4.2 B (a wrong number)",
+  "expected": 4.2,
+  "tol": 0.05
+ },
+ {
+  "id": "T06",
+  "area": "Model",
+  "check": "Fact rows with no matching dimension row",
+  "guide": "0 orphans",
+  "expected": 0,
+  "tol": 0
+ },
+ {
+  "id": "T07",
+  "area": "Model",
+  "check": "Actual YTD in December minus full-year Actual ($M)",
+  "guide": "Equal",
+  "expected": 0,
+  "tol": 0.000001
+ },
+ {
+  "id": "T08",
+  "area": "Model",
+  "check": "Sum of Actual over IT areas minus the total ($M)",
+  "guide": "Equal",
+  "expected": 0,
+  "tol": 0.000001
+ },
+ {
+  "id": "T09",
+  "area": "IT Area",
+  "check": "Infrastructure actual ($M)",
+  "guide": "$249.9 M",
+  "expected": 249.9,
+  "tol": 0.05
+ },
+ {
+  "id": "T10",
+  "area": "IT Area",
+  "check": "Infrastructure plan ($M)",
+  "guide": "$168.9 M",
+  "expected": 168.9,
+  "tol": 0.05
+ },
+ {
+  "id": "T11",
+  "area": "IT Area",
+  "check": "Infrastructure variance ($M)",
+  "guide": "+$81.1 M",
+  "expected": 81.1,
+  "tol": 0.05
+ },
+ {
+  "id": "T12",
+  "area": "IT Area",
+  "check": "Infrastructure variance (%)",
+  "guide": "+48%",
+  "expected": 48,
+  "tol": 0.5
+ },
+ {
+  "id": "T13",
+  "area": "IT Area",
+  "check": "Functional variance ($M)",
+  "guide": "-$24.5 M",
+  "expected": -24.5,
+  "tol": 0.05
+ },
+ {
+  "id": "T14",
+  "area": "IT Area",
+  "check": "Functional variance (%)",
+  "guide": "-8.4%",
+  "expected": -8.4,
+  "tol": 0.05
+ },
+ {
+  "id": "T15",
+  "area": "IT Area",
+  "check": "BU Support variance ($M)",
+  "guide": "-$6.5 M",
+  "expected": -6.5,
+  "tol": 0.05
+ },
+ {
+  "id": "T16",
+  "area": "IT Area",
+  "check": "Governance variance ($M)",
+  "guide": "-$1.8 M",
+  "expected": -1.8,
+  "tol": 0.05
+ },
+ {
+  "id": "T17",
+  "area": "IT Area",
+  "check": "Enablement variance ($M)",
+  "guide": "-$0.8 M",
+  "expected": -0.8,
+  "tol": 0.05
+ },
+ {
+  "id": "T18",
+  "area": "Business Area",
+  "check": "Infrastructure variance ($M)",
+  "guide": "+$78.5 M",
+  "expected": 78.5,
+  "tol": 0.05
+ },
+ {
+  "id": "T19",
+  "area": "Business Area",
+  "check": "Infrastructure variance (%)",
+  "guide": "+44%",
+  "expected": 44,
+  "tol": 0.5
+ },
+ {
+  "id": "T20",
+  "area": "Business Area",
+  "check": "R&D variance (%)",
+  "guide": "-8.5%",
+  "expected": -8.5,
+  "tol": 0.05
+ },
+ {
+  "id": "T21",
+  "area": "Business Area",
+  "check": "BU variance (%)",
+  "guide": "-7.0%",
+  "expected": -7,
+  "tol": 0.05
+ },
+ {
+  "id": "T22",
+  "area": "Business Area",
+  "check": "Office & Administrative variance (%)",
+  "guide": "-4.9%",
+  "expected": -4.9,
+  "tol": 0.05
+ },
+ {
+  "id": "T23",
+  "area": "Month",
+  "check": "January variance (%)",
+  "guide": "-27%",
+  "expected": -27,
+  "tol": 0.5
+ },
+ {
+  "id": "T24",
+  "area": "Month",
+  "check": "December variance ($M)",
+  "guide": "+$29.3 M",
+  "expected": 29.3,
+  "tol": 0.05
+ },
+ {
+  "id": "T25",
+  "area": "Month",
+  "check": "December variance (%)",
+  "guide": "+45%",
+  "expected": 45,
+  "tol": 0.5
+ },
+ {
+  "id": "T26",
+  "area": "Month",
+  "check": "May variance (%)",
+  "guide": "+12.7%",
+  "expected": 12.7,
+  "tol": 0.05
+ },
+ {
+  "id": "T27",
+  "area": "Month",
+  "check": "September variance (%)",
+  "guide": "+11.3%",
+  "expected": 11.3,
+  "tol": 0.05
+ },
+ {
+  "id": "T28",
+  "area": "Month",
+  "check": "November variance (%)",
+  "guide": "+15.1%",
+  "expected": 15.1,
+  "tol": 0.05
+ },
+ {
+  "id": "T29",
+  "area": "Region",
+  "check": "USA variance ($M)",
+  "guide": "+$43 M",
+  "expected": 43,
+  "tol": 0.5
+ },
+ {
+  "id": "T30",
+  "area": "Region",
+  "check": "USA variance (%)",
+  "guide": "+6.3%",
+  "expected": 6.3,
+  "tol": 0.05
+ },
+ {
+  "id": "T31",
+  "area": "Region",
+  "check": "Europe variance ($M)",
+  "guide": "+$7.1 M",
+  "expected": 7.1,
+  "tol": 0.05
+ },
+ {
+  "id": "T32",
+  "area": "Region",
+  "check": "Europe variance (%)",
+  "guide": "+6.8%",
+  "expected": 6.8,
+  "tol": 0.05
+ },
+ {
+  "id": "T33",
+  "area": "Region",
+  "check": "Latin America variance (%)",
+  "guide": "-13%",
+  "expected": -13,
+  "tol": 0.5
+ },
+ {
+  "id": "T34",
+  "area": "Region",
+  "check": "Canada variance (%)",
+  "guide": "-13%",
+  "expected": -13,
+  "tol": 0.5
+ },
+ {
+  "id": "T35",
+  "area": "Region",
+  "check": "Africa & Asia actual ($M)",
+  "guide": "$0.2 M",
+  "expected": 0.2,
+  "tol": 0.05
+ },
+ {
+  "id": "T36",
+  "area": "Region",
+  "check": "Africa & Asia plan ($M)",
+  "guide": "no plan",
+  "expected": 0,
+  "tol": 0
+ },
+ {
+  "id": "T37",
+  "area": "Forecast",
+  "check": "Plan error against actual (%)",
+  "guide": "-5.5%",
+  "expected": -5.5,
+  "tol": 0.05
+ },
+ {
+  "id": "T38",
+  "area": "Forecast",
+  "check": "LE1 error against actual (%)",
+  "guide": "-5.7%",
+  "expected": -5.7,
+  "tol": 0.05
+ },
+ {
+  "id": "T39",
+  "area": "Forecast",
+  "check": "LE2 error against actual (%)",
+  "guide": "within 0.1%",
+  "expected": 0,
+  "tol": 0.1
+ },
+ {
+  "id": "T40",
+  "area": "Forecast",
+  "check": "LE3 error against actual (%)",
+  "guide": "within 1.0%",
+  "expected": 1,
+  "tol": 0.05
+ },
+ {
+  "id": "T41",
+  "area": "Forecast",
+  "check": "LE3 absolute error is smaller than LE1 (1 = yes)",
+  "guide": "the later estimate is closer",
+  "expected": 1,
+  "tol": 0
+ },
+ {
+  "id": "T42",
+  "area": "VPs",
+  "check": "VPs with spending lines",
+  "guide": "58 VPs",
+  "expected": 58,
+  "tol": 0
+ },
+ {
+  "id": "T43",
+  "area": "VPs",
+  "check": "VPs over plan (all VPs)",
+  "guide": "25 of the 58",
+  "expected": 25,
+  "tol": 0
+ },
+ {
+  "id": "T44",
+  "area": "VPs",
+  "check": "VPs over plan, counting only VPs with both an actual and a plan",
+  "guide": "25",
+  "expected": 25,
+  "tol": 0
+ },
+ {
+  "id": "T45",
+  "area": "VPs",
+  "check": "Jim Wheeler actual ($M)",
+  "guide": "-$85.9 M",
+  "expected": -85.9,
+  "tol": 0.05
+ },
+ {
+  "id": "T46",
+  "area": "VPs",
+  "check": "Jim Wheeler plan ($M)",
+  "guide": "$36.7 M",
+  "expected": 36.7,
+  "tol": 0.05
+ },
+ {
+  "id": "T47",
+  "area": "Cost group",
+  "check": "Administrative plan ($M)",
+  "guide": "-$84 M",
+  "expected": -84,
+  "tol": 0.5
+ },
+ {
+  "id": "T48",
+  "area": "Cost group",
+  "check": "Administrative actual ($M)",
+  "guide": "no actuals",
+  "expected": 0,
+  "tol": 0
+ }
+]
