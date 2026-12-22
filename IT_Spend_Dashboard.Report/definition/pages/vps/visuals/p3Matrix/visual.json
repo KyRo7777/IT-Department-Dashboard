@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "p3Matrix",
   "position": {
     "x": 24,
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Department.VP",
-              "nativeQueryRef": "VP"
+              "nativeQueryRef": "VP",
+              "active": true
             },
             {
               "field": {
@@ -41,7 +42,8 @@
                 }
               },
               "queryRef": "Department.Department",
-              "nativeQueryRef": "Department"
+              "nativeQueryRef": "Department",
+              "active": false
             }
           ]
         },
@@ -55,11 +57,11 @@
                       "Entity": "Fact"
                     }
                   },
-                  "Property": "Actual"
+                  "Property": "Actual ($M)"
                 }
               },
-              "queryRef": "Fact.Actual",
-              "nativeQueryRef": "Actual"
+              "queryRef": "Fact.Actual ($M)",
+              "nativeQueryRef": "Actual ($M)"
             },
             {
               "field": {
@@ -69,11 +71,11 @@
                       "Entity": "Fact"
                     }
                   },
-                  "Property": "Plan"
+                  "Property": "Plan ($M)"
                 }
               },
-              "queryRef": "Fact.Plan",
-              "nativeQueryRef": "Plan"
+              "queryRef": "Fact.Plan ($M)",
+              "nativeQueryRef": "Plan ($M)"
             },
             {
               "field": {
@@ -83,11 +85,11 @@
                       "Entity": "Fact"
                     }
                   },
-                  "Property": "Variance"
+                  "Property": "Variance ($M)"
                 }
               },
-              "queryRef": "Fact.Variance",
-              "nativeQueryRef": "Variance"
+              "queryRef": "Fact.Variance ($M)",
+              "nativeQueryRef": "Variance ($M)"
             },
             {
               "field": {
@@ -116,13 +118,12 @@
                     "Entity": "Fact"
                   }
                 },
-                "Property": "Variance"
+                "Property": "Variance ($M)"
               }
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {
@@ -154,7 +155,7 @@
                 }
               }
             ],
-            "metadata": "Fact.Variance"
+            "metadata": "Fact.Variance ($M)"
           }
         },
         {

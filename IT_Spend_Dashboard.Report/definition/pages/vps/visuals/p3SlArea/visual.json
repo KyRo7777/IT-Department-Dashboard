@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "p3SlArea",
   "position": {
     "x": 335,
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "IT Area.IT Area",
-              "nativeQueryRef": "IT Area"
+              "nativeQueryRef": "IT Area",
+              "active": true
             }
           ]
         }

@@ -10,6 +10,8 @@ annotation PBI_QueryOrder = ["DataFolder","Fact","Date","Department","Cost Eleme
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
+annotation PBI_ProTooling = ["DevMode"]
+
 ref table Fact
 ref table Date
 ref table Department
@@ -21,3 +23,4 @@ ref table Scenario
 ref table Tests
 
 ref cultureInfo en-US
+

@@ -31,3 +31,4 @@ table Department
 				    Text
 
 	annotation PBI_ResultType = Table
+

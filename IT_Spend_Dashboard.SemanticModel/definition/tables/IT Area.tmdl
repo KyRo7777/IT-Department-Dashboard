@@ -39,3 +39,4 @@ table 'IT Area'
 				    Text
 
 	annotation PBI_ResultType = Table
+

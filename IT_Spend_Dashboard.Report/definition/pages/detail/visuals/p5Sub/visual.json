@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "p5Sub",
   "position": {
     "x": 24,
@@ -27,25 +27,8 @@
                 }
               },
               "queryRef": "IT Area.IT Sub Area",
-              "nativeQueryRef": "IT Sub Area"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Fact"
-                    }
-                  },
-                  "Property": "Variance"
-                }
-              },
-              "queryRef": "Fact.Variance",
-              "nativeQueryRef": "Variance"
+              "nativeQueryRef": "IT Sub Area",
+              "active": true
             }
           ]
         },
@@ -94,6 +77,24 @@
               "nativeQueryRef": "Variance %"
             }
           ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact"
+                    }
+                  },
+                  "Property": "Variance"
+                }
+              },
+              "queryRef": "Fact.Variance",
+              "nativeQueryRef": "Variance"
+            }
+          ]
         }
       },
       "sortDefinition": {
@@ -111,8 +112,7 @@
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {
@@ -177,6 +177,19 @@
             }
           }
         }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1000000D"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -219,6 +232,19 @@
                       "Value": "'#1B1B1F'"
                     }
                   }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

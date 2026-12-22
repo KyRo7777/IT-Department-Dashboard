@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "p2Treemap",
   "position": {
     "x": 24,
@@ -13,24 +13,6 @@
     "visualType": "treemap",
     "query": {
       "queryState": {
-        "Group": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Cost Element"
-                    }
-                  },
-                  "Property": "Cost Element Group"
-                }
-              },
-              "queryRef": "Cost Element.Cost Element Group",
-              "nativeQueryRef": "Cost Element Group"
-            }
-          ]
-        },
         "Details": {
           "projections": [
             {
@@ -49,21 +31,22 @@
             }
           ]
         },
-        "Values": {
+        "Group": {
           "projections": [
             {
               "field": {
-                "Measure": {
+                "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Fact"
+                      "Entity": "Cost Element"
                     }
                   },
-                  "Property": "Actual"
+                  "Property": "Cost Element Group"
                 }
               },
-              "queryRef": "Fact.Actual",
-              "nativeQueryRef": "Actual"
+              "queryRef": "Cost Element.Cost Element Group",
+              "nativeQueryRef": "Cost Element Group",
+              "active": true
             }
           ]
         },
@@ -98,6 +81,24 @@
               "nativeQueryRef": "Variance %"
             }
           ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact"
+                    }
+                  },
+                  "Property": "Actual"
+                }
+              },
+              "queryRef": "Fact.Actual",
+              "nativeQueryRef": "Actual"
+            }
+          ]
         }
       }
     },
@@ -109,6 +110,20 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1000000D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "1L"
                 }
               }
             },

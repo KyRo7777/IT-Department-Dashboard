@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "p1Waterfall",
   "position": {
     "x": 776,
@@ -27,25 +27,8 @@
                 }
               },
               "queryRef": "IT Area.IT Area",
-              "nativeQueryRef": "IT Area"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Fact"
-                    }
-                  },
-                  "Property": "Variance"
-                }
-              },
-              "queryRef": "Fact.Variance",
-              "nativeQueryRef": "Variance"
+              "nativeQueryRef": "IT Area",
+              "active": true
             }
           ]
         },
@@ -94,6 +77,24 @@
               "nativeQueryRef": "Variance %"
             }
           ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact"
+                    }
+                  },
+                  "Property": "Variance"
+                }
+              },
+              "queryRef": "Fact.Variance",
+              "nativeQueryRef": "Variance"
+            }
+          ]
         }
       },
       "sortDefinition": {
@@ -111,8 +112,7 @@
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {
@@ -194,6 +194,19 @@
                       "Value": "'#5F6368'"
                     }
                   }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1000000D"
                 }
               }
             }

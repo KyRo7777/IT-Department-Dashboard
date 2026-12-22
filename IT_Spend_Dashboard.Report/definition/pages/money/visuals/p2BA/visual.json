@@ -1,16 +1,16 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "p2BA",
   "position": {
     "x": 24,
     "y": 412,
     "z": 8,
     "height": 268,
-    "width": 610,
+    "width": 1232,
     "tabOrder": 8
   },
   "visual": {
-    "visualType": "clusteredBarChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -27,39 +27,8 @@
                 }
               },
               "queryRef": "Business Area.Business Area",
-              "nativeQueryRef": "Business Area"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Fact"
-                    }
-                  },
-                  "Property": "Actual"
-                }
-              },
-              "queryRef": "Fact.Actual",
-              "nativeQueryRef": "Actual"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Fact"
-                    }
-                  },
-                  "Property": "Plan"
-                }
-              },
-              "queryRef": "Fact.Plan",
-              "nativeQueryRef": "Plan"
+              "nativeQueryRef": "Business Area",
+              "active": true
             }
           ]
         },
@@ -94,6 +63,38 @@
               "nativeQueryRef": "Variance %"
             }
           ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact"
+                    }
+                  },
+                  "Property": "Actual"
+                }
+              },
+              "queryRef": "Fact.Actual",
+              "nativeQueryRef": "Actual"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact"
+                    }
+                  },
+                  "Property": "Plan"
+                }
+              },
+              "queryRef": "Fact.Plan",
+              "nativeQueryRef": "Plan"
+            }
+          ]
         }
       },
       "sortDefinition": {
@@ -111,8 +112,7 @@
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {
@@ -213,6 +213,19 @@
                       "Value": "'#5F6368'"
                     }
                   }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1000000D"
                 }
               }
             }

@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "p2Decomp",
   "position": {
-    "x": 646,
-    "y": 412,
+    "x": 24,
+    "y": 692,
     "z": 9,
-    "height": 268,
-    "width": 610,
+    "height": 368,
+    "width": 1232,
     "tabOrder": 9
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "Fact"
                     }
                   },
-                  "Property": "Variance"
+                  "Property": "Variance ($M)"
                 }
               },
-              "queryRef": "Fact.Variance",
-              "nativeQueryRef": "Variance"
+              "queryRef": "Fact.Variance ($M)",
+              "nativeQueryRef": "Variance ($M)"
             }
           ]
         },
@@ -45,21 +45,8 @@
                 }
               },
               "queryRef": "IT Area.IT Area",
-              "nativeQueryRef": "IT Area"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "IT Area"
-                    }
-                  },
-                  "Property": "IT Sub Area"
-                }
-              },
-              "queryRef": "IT Area.IT Sub Area",
-              "nativeQueryRef": "IT Sub Area"
+              "nativeQueryRef": "IT Area",
+              "active": true
             },
             {
               "field": {
@@ -73,7 +60,23 @@
                 }
               },
               "queryRef": "Cost Element.Cost Element Group",
-              "nativeQueryRef": "Cost Element Group"
+              "nativeQueryRef": "Cost Element Group",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "IT Area"
+                    }
+                  },
+                  "Property": "IT Sub Area"
+                }
+              },
+              "queryRef": "IT Area.IT Sub Area",
+              "nativeQueryRef": "IT Sub Area",
+              "active": false
             },
             {
               "field": {
@@ -87,11 +90,88 @@
                 }
               },
               "queryRef": "Cost Element.Cost Element",
-              "nativeQueryRef": "Cost Element"
+              "nativeQueryRef": "Cost Element",
+              "active": false
             }
           ]
         }
       }
+    },
+    "expansionStates": [
+      {
+        "roles": [
+          "ExplainBy"
+        ],
+        "levels": [
+          {
+            "queryRefs": [
+              "IT Area.IT Area"
+            ],
+            "isCollapsed": true,
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "IT Area"
+                    }
+                  },
+                  "Property": "IT Area"
+                }
+              }
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "Cost Element.Cost Element Group"
+            ],
+            "isCollapsed": true,
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "IT Area.IT Sub Area"
+            ],
+            "isCollapsed": true
+          },
+          {
+            "queryRefs": [
+              "Cost Element.Cost Element"
+            ],
+            "isCollapsed": true
+          }
+        ],
+        "root": {
+          "children": [
+            {
+              "identityValues": [
+                {
+                  "Literal": {
+                    "Value": "'Infrastructure'"
+                  }
+                }
+              ],
+              "isToggled": true
+            }
+          ]
+        }
+      }
+    ],
+    "objects": {
+      "tree": [
+        {
+          "properties": {
+            "effectiveBarsPerLevel": {
+              "expr": {
+                "Literal": {
+                  "Value": "3L"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "visualContainerObjects": {
       "title": [

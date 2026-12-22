@@ -31,3 +31,4 @@ table 'Business Area'
 				    Text
 
 	annotation PBI_ResultType = Table
+

@@ -9,10 +9,10 @@ table Country
 
 		annotation SummarizationSetBy = Automatic
 
-	column 'Country/Region'
+	column Country/Region
 		dataType: string
-		dataCategory: Country
 		lineageTag: 8b43eac0-acd8-62df-e4ff-5e59c345cb5d
+		dataCategory: Country
 		summarizeBy: none
 		sourceColumn: Country/Region
 
@@ -40,3 +40,4 @@ table Country
 				    Text
 
 	annotation PBI_ResultType = Table
+

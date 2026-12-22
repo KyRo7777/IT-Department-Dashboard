@@ -1,0 +1,139 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 358.91460778920748,
+            "y": 237.41121042812063
+          },
+          "nodeIndex": "Fact",
+          "nodeLineageTag": "01a79257-0912-7126-bf54-fe01cba0190a",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 293.652824330557,
+            "y": 678.64022805787738
+          },
+          "nodeIndex": "Business Area",
+          "nodeLineageTag": "228edecb-aa08-364c-aca1-537118f71407",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 580.7202127819636,
+            "y": 590.49141724083313
+          },
+          "nodeIndex": "Cost Element",
+          "nodeLineageTag": "c376182c-b0df-489e-46f0-fefaf13cac02",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 609.03489928041211,
+            "y": 32.442171873973393
+          },
+          "nodeIndex": "Country",
+          "nodeLineageTag": "9c239fe7-732c-f0ab-f278-768d64c44b4c",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 646.02848528582649,
+            "y": 313.86816123270262
+          },
+          "nodeIndex": "Date",
+          "nodeLineageTag": "7a6360e4-5bca-011d-fe28-6b92564f52f3",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 322.41341011098041,
+            "y": -50
+          },
+          "nodeIndex": "Department",
+          "nodeLineageTag": "1648e737-6727-fcf9-8539-2179186560d2",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 71.818408352616643,
+            "y": 414.19525070421645
+          },
+          "nodeIndex": "IT Area",
+          "nodeLineageTag": "61ca990d-b85d-6f31-16ce-183f6f741ccb",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 130.02745557784522
+          },
+          "nodeIndex": "Scenario",
+          "nodeLineageTag": "9c8b0a6a-b3f1-19a4-9e66-260420ad3f15",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 880.02848528582638,
+            "y": 278.32011402893869
+          },
+          "nodeIndex": "Tests",
+          "nodeLineageTag": "72726bc1-2b27-f98a-668b-621ba28178f9",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

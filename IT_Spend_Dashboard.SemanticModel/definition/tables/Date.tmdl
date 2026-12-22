@@ -10,6 +10,8 @@ table Date
 
 		annotation SummarizationSetBy = Automatic
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column Year
 		dataType: int64
 		formatString: 0
@@ -51,3 +53,4 @@ table Date
 				    Dates
 
 	annotation PBI_ResultType = Table
+

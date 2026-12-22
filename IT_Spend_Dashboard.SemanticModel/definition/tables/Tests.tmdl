@@ -210,3 +210,4 @@ table Tests
 				)
 
 	annotation PBI_ResultType = Table
+
